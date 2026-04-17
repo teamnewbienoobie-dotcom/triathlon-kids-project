@@ -85,8 +85,8 @@
   .role-dot.c-editor { background: #f472b6; }
   .role-dot.c-kid { background: #34d399; }
 
-  /* ── Timeline ── */
-  .timeline-section {
+  /* ── Generic Section ── */
+  .section-wrap {
     max-width: 960px; margin: 0 auto;
     padding: 0 24px 32px;
   }
@@ -96,6 +96,79 @@
     text-align: center; margin-bottom: 20px;
   }
 
+  /* ── Details/Summary ── */
+  details {
+    max-width: 960px; margin: 0 auto 32px;
+    padding: 0 24px;
+  }
+  details > summary {
+    cursor: pointer;
+    font-size: 15px; font-weight: 700; color: #bbb;
+    background: #141419; border: 1px solid #1e1e28;
+    border-radius: 14px; padding: 16px 20px;
+    list-style: none;
+    display: flex; align-items: center; gap: 10px;
+    transition: border-color 0.3s;
+  }
+  details > summary:hover { border-color: #333; }
+  details > summary::before {
+    content: '\25B6'; font-size: 11px; color: #555;
+    transition: transform 0.2s;
+  }
+  details[open] > summary::before { transform: rotate(90deg); }
+  details > summary::-webkit-details-marker { display: none; }
+  details > .details-body {
+    background: #141419; border: 1px solid #1e1e28;
+    border-top: none; border-radius: 0 0 14px 14px;
+    padding: 20px 24px;
+  }
+
+  /* ── Cards inside details ── */
+  .info-block { margin-bottom: 20px; }
+  .info-block:last-child { margin-bottom: 0; }
+  .info-block-title {
+    font-size: 14px; font-weight: 700; color: #ddd;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #1e1e28;
+  }
+  .info-block p, .info-block li {
+    font-size: 13px; color: #999; line-height: 1.8;
+  }
+  .info-block ul { list-style: none; padding-left: 0; }
+  .info-block ul li { padding-left: 16px; position: relative; }
+  .info-block ul li::before {
+    content: ''; position: absolute; left: 0; top: 10px;
+    width: 6px; height: 6px; border-radius: 50%; background: #333;
+  }
+  .info-block strong { color: #ccc; }
+  .info-block .hl { color: #ffd93d; font-weight: 600; }
+  .info-block .warn { color: #ff6b6b; font-weight: 600; }
+
+  /* marketing steps */
+  .mkt-step {
+    background: #1a1a22; border-radius: 10px;
+    padding: 14px 16px; margin-bottom: 8px;
+  }
+  .mkt-step-num {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    color: #60a5fa; margin-bottom: 4px;
+  }
+  .mkt-step-title { font-size: 13px; font-weight: 700; color: #ddd; margin-bottom: 4px; }
+  .mkt-step-body { font-size: 13px; color: #999; line-height: 1.7; }
+
+  /* KPI grid */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .kpi-card {
+    background: #1a1a22; border-radius: 10px; padding: 14px; text-align: center;
+  }
+  .kpi-label { font-size: 11px; color: #666; letter-spacing: 1px; margin-bottom: 4px; }
+  .kpi-val { font-size: 20px; font-weight: 900; color: #ddd; }
+
+  /* ── Timeline ── */
   .timeline-bar {
     display: flex; border-radius: 12px; overflow: hidden;
     height: 48px; margin-bottom: 8px;
@@ -136,7 +209,6 @@
     padding: 0 24px 32px;
     display: flex; flex-direction: column; gap: 16px;
   }
-
   .seg-card {
     background: #141419;
     border: 1px solid #1e1e28;
@@ -145,12 +217,8 @@
     transition: border-color 0.3s;
   }
   .seg-card:hover { border-color: #333; }
-  .seg-card-top {
-    display: flex; align-items: stretch;
-  }
-  .seg-color {
-    width: 5px; flex-shrink: 0;
-  }
+  .seg-card-top { display: flex; align-items: stretch; }
+  .seg-color { width: 5px; flex-shrink: 0; }
   .seg-color.sc0 { background: #555; }
   .seg-color.sc1 { background: linear-gradient(180deg, #ffd93d, #ff9500); }
   .seg-color.sc2 { background: linear-gradient(180deg, #34c759, #30b0c7); }
@@ -159,9 +227,7 @@
   .seg-color.sc5 { background: linear-gradient(180deg, #ff375f, #ff6b81); }
   .seg-color.sc6 { background: linear-gradient(180deg, #ff9500, #ff2d55); }
 
-  .seg-content {
-    flex: 1; padding: 20px 24px;
-  }
+  .seg-content { flex: 1; padding: 20px 24px; }
   .seg-top-row {
     display: flex; align-items: center; gap: 12px;
     margin-bottom: 8px; flex-wrap: wrap;
@@ -172,13 +238,8 @@
     padding: 3px 10px; color: #888;
     font-family: monospace;
   }
-  .seg-duration {
-    font-size: 11px; color: #555;
-  }
-  .seg-title {
-    font-size: 17px; font-weight: 700; color: #fff;
-    margin-bottom: 8px;
-  }
+  .seg-duration { font-size: 11px; color: #555; }
+  .seg-title { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 8px; }
   .seg-script {
     font-size: 13px; color: #8888a0; line-height: 1.7;
     margin-bottom: 12px;
@@ -188,9 +249,7 @@
   .seg-script strong { color: #ccc; }
   .seg-script .highlight { color: #ffd93d; font-weight: 600; }
   .seg-script .warn { color: #ff6b6b; font-weight: 600; }
-  .seg-visuals {
-    display: flex; gap: 8px; flex-wrap: wrap;
-  }
+  .seg-visuals { display: flex; gap: 8px; flex-wrap: wrap; }
   .vis-tag {
     font-size: 11px; padding: 4px 12px;
     border-radius: 100px; font-weight: 500;
@@ -201,11 +260,29 @@
   .vis-tag.ai { background: #af52de15; border: 1px solid #af52de30; color: #c084fc; }
   .vis-tag.archive { background: #ff6b3515; border: 1px solid #ff6b3530; color: #fb923c; }
 
-  /* ── Shoot Schedule ── */
-  .shoot-section {
-    max-width: 960px; margin: 0 auto;
-    padding: 0 24px 32px;
+  /* ── Storyboard Table ── */
+  .sb-table {
+    width: 100%; border-collapse: collapse; font-size: 12px;
   }
+  .sb-table th {
+    background: #1a1a22; color: #888; font-weight: 700;
+    padding: 10px 8px; text-align: left; font-size: 11px;
+    letter-spacing: 1px; border-bottom: 1px solid #1e1e28;
+    white-space: nowrap;
+  }
+  .sb-table td {
+    padding: 8px; color: #999; border-bottom: 1px solid #1a1a1f;
+    vertical-align: top;
+  }
+  .sb-table tr:hover td { background: #1a1a22; }
+  .sb-table .sb-section {
+    background: #0e0e14; color: #ddd; font-weight: 700;
+    padding: 8px; font-size: 12px;
+  }
+  .sb-table .sb-section td { border-bottom: 1px solid #2a2a36; }
+  .sb-table-wrap { overflow-x: auto; }
+
+  /* ── Shoot Schedule ── */
   .shoot-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -253,10 +330,6 @@
   }
 
   /* ── Asset Checklist ── */
-  .asset-section {
-    max-width: 960px; margin: 0 auto;
-    padding: 0 24px 32px;
-  }
   .asset-group-title {
     font-size: 12px; font-weight: 700; color: #555;
     letter-spacing: 2px; margin-bottom: 10px; margin-top: 16px;
@@ -270,14 +343,14 @@
     display: flex; align-items: center; gap: 10px;
     background: #141419; border: 1px solid #1e1e28;
     border-radius: 10px; padding: 10px 14px;
-    transition: background 0.2s;
+    transition: background 0.2s; cursor: pointer;
   }
   .asset-item:hover { background: #1a1a22; }
   .asset-check {
     width: 20px; height: 20px; border-radius: 6px;
     border: 2px solid #333; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: all 0.2s;
+    transition: all 0.2s;
     font-size: 12px; color: transparent;
   }
   .asset-item.checked .asset-check {
@@ -292,11 +365,42 @@
   .asset-pri.must { background: #ff6b6b20; color: #ff6b6b; }
   .asset-pri.nice { background: #ffd93d20; color: #ffd93d; }
 
-  /* ── Publish Timeline ── */
-  .publish-section {
-    max-width: 960px; margin: 0 auto;
-    padding: 0 24px 32px;
+  /* ── Editor Handoff Table ── */
+  .ed-table {
+    width: 100%; border-collapse: collapse; font-size: 12px;
   }
+  .ed-table th {
+    background: #1a1a22; color: #888; font-weight: 700;
+    padding: 10px 8px; text-align: left; font-size: 11px;
+    letter-spacing: 1px; border-bottom: 1px solid #1e1e28;
+  }
+  .ed-table td {
+    padding: 8px; color: #999; border-bottom: 1px solid #1a1a1f;
+    vertical-align: top;
+  }
+  .ed-table tr:hover td { background: #1a1a22; }
+
+  /* ── Title Candidates ── */
+  .title-card {
+    background: #141419; border: 1px solid #1e1e28;
+    border-radius: 12px; padding: 14px 18px;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 12px;
+    transition: border-color 0.3s;
+  }
+  .title-card:hover { border-color: #333; }
+  .title-rank {
+    font-size: 20px; font-weight: 900; color: #333;
+    width: 32px; text-align: center; flex-shrink: 0;
+  }
+  .title-text { font-size: 14px; font-weight: 600; color: #ddd; flex: 1; }
+  .title-strat {
+    font-size: 10px; padding: 3px 10px;
+    background: #1e1e28; border-radius: 100px; color: #888;
+    flex-shrink: 0; white-space: nowrap;
+  }
+
+  /* ── Publish Timeline ── */
   .pub-timeline {
     display: flex; flex-direction: column; gap: 0;
     position: relative;
@@ -334,29 +438,61 @@
   .pub-platform.fb { color: #4267b2; }
   .pub-desc { font-size: 12px; color: #777; }
 
-  /* ── Title Candidates ── */
-  .titles-section {
-    max-width: 960px; margin: 0 auto;
-    padding: 0 24px 32px;
+  /* ── Copy Block (pre) ── */
+  .copy-wrap {
+    position: relative; margin-bottom: 16px;
   }
-  .title-card {
-    background: #141419; border: 1px solid #1e1e28;
-    border-radius: 12px; padding: 14px 18px;
+  .copy-wrap pre {
+    background: #0e0e14; border: 1px solid #1e1e28;
+    border-radius: 10px; padding: 16px;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 13px; color: #bbb; line-height: 1.8;
+    white-space: pre-wrap; word-wrap: break-word;
+    overflow-x: auto;
+  }
+  .copy-btn {
+    position: absolute; top: 8px; right: 8px;
+    background: #1e1e28; border: 1px solid #333;
+    color: #888; font-size: 11px; padding: 4px 12px;
+    border-radius: 6px; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .copy-btn:hover { background: #2a2a36; color: #ddd; }
+  .copy-btn.copied { background: #34c759; border-color: #34c759; color: #fff; }
+
+  /* ── Social Card ── */
+  .social-card {
+    background: #1a1a22; border-radius: 12px;
+    padding: 16px 20px; margin-bottom: 14px;
+  }
+  .social-card-title {
+    font-size: 13px; font-weight: 700; color: #ddd;
     margin-bottom: 8px;
-    display: flex; align-items: center; gap: 12px;
-    transition: border-color 0.3s;
+    display: flex; align-items: center; gap: 8px;
   }
-  .title-card:hover { border-color: #333; }
-  .title-rank {
-    font-size: 20px; font-weight: 900; color: #333;
-    width: 32px; text-align: center; flex-shrink: 0;
+  .social-card-body {
+    font-size: 13px; color: #999; line-height: 1.7;
   }
-  .title-text { font-size: 14px; font-weight: 600; color: #ddd; flex: 1; }
-  .title-strat {
-    font-size: 10px; padding: 3px 10px;
-    background: #1e1e28; border-radius: 100px; color: #888;
-    flex-shrink: 0; white-space: nowrap;
+  .social-card-body ul { list-style: none; padding-left: 0; }
+  .social-card-body li {
+    padding-left: 16px; position: relative; margin-bottom: 4px;
   }
+  .social-card-body li::before {
+    content: ''; position: absolute; left: 0; top: 10px;
+    width: 6px; height: 6px; border-radius: 50%; background: #333;
+  }
+
+  /* carousel mini table */
+  .carousel-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+  }
+  .carousel-item {
+    background: #141419; border: 1px solid #1e1e28;
+    border-radius: 10px; padding: 12px; text-align: center;
+  }
+  .carousel-num { font-size: 20px; font-weight: 900; color: #333; margin-bottom: 4px; }
+  .carousel-desc { font-size: 12px; color: #888; }
 
   /* ── Footer ── */
   .footer {
@@ -373,19 +509,23 @@
     .shoot-grid { grid-template-columns: 1fr; }
     .pub-timeline { padding-left: 50px; }
     .title-card { flex-direction: column; align-items: flex-start; }
+    details { padding: 0 16px; }
+    details > .details-body { padding: 16px; }
+    .sb-table th, .sb-table td { font-size: 11px; padding: 6px 4px; }
+    .carousel-grid { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
 <body>
 
-<!-- ═══ HEADER ═══ -->
+<!-- ════════════════ HEADER ════════════════ -->
 <div class="header">
   <div class="header-badge">PRODUCTION BOARD v2</div>
   <h1>三鐵小孩的身體秘密</h1>
-  <p>帶兒子練三鐵才發現：小孩的身體根本是不同物種<br>菜逼爸教練 YouTube 企劃看板 — 2026.04.17</p>
+  <p>帶兒子練三鐵才發現：小孩的身體根本是不同物種<br>菜逼爸教練 YouTube 企劃看板 — v2 / 2026-04-17</p>
 </div>
 
-<!-- ═══ META ═══ -->
+<!-- ════════════════ META ════════════════ -->
 <div class="meta-strip">
   <div class="meta-item">
     <span class="meta-icon">&#x23F1;</span>
@@ -405,7 +545,7 @@
   </div>
 </div>
 
-<!-- ═══ ROLES ═══ -->
+<!-- ════════════════ ROLES ════════════════ -->
 <div class="role-legend">
   <span class="role-chip coach"><span class="role-dot c-coach"></span>菜逼爸 — 創作/配音</span>
   <span class="role-chip claude-role"><span class="role-dot c-claude"></span>Claude — 企劃/文案</span>
@@ -413,8 +553,86 @@
   <span class="role-chip kid"><span class="role-dot c-kid"></span>小小運動員 — 演出/採訪</span>
 </div>
 
-<!-- ═══ TIMELINE BAR ═══ -->
-<div class="timeline-section">
+<!-- ════════════════ SECTION 1: 行銷思考層 ════════════════ -->
+<details>
+  <summary>SECTION 1 — 行銷思考層</summary>
+  <div class="details-body">
+
+    <!-- 行銷五步驗證表 -->
+    <div class="info-block">
+      <div class="info-block-title">行銷五步驗證表</div>
+      <div class="mkt-step">
+        <div class="mkt-step-num">STEP 1</div>
+        <div class="mkt-step-title">對象 (Who)</div>
+        <div class="mkt-step-body">6-12 歲孩子的爸媽，考慮讓小孩參加運動的家長。通勤或睡前滑手機看 YouTube</div>
+      </div>
+      <div class="mkt-step">
+        <div class="mkt-step-num">STEP 2</div>
+        <div class="mkt-step-title">痛點 (Pain)</div>
+        <div class="mkt-step-body">「我家小孩體力超好到底怎麼訓練？」「會不會練太多反而受傷？」「聽說小孩不能重訓？」</div>
+      </div>
+      <div class="mkt-step">
+        <div class="mkt-step-num">STEP 3</div>
+        <div class="mkt-step-title">鉤子 (Hook)</div>
+        <div class="mkt-step-body">體能教練帶 7 歲兒子練三鐵，揭露小孩身體跟大人根本不同——加上全馬新聞反面教材</div>
+      </div>
+      <div class="mkt-step">
+        <div class="mkt-step-num">STEP 4</div>
+        <div class="mkt-step-title">價值 (Meat)</div>
+        <div class="mkt-step-body">用科學研究拆解兒童 3 大生理特殊性，給出「騎車串公園」的具體訓練系統</div>
+      </div>
+      <div class="mkt-step">
+        <div class="mkt-step-num">STEP 5</div>
+        <div class="mkt-step-title">行動 (CTA)</div>
+        <div class="mkt-step-body">訂閱頻道 + 留言分享你家小孩的運動故事</div>
+      </div>
+    </div>
+
+    <!-- 目標設定 -->
+    <div class="info-block">
+      <div class="info-block-title">目標設定</div>
+      <ul>
+        <li><strong>要解決的問題：</strong>家長用「縮小版大人」的邏輯去訓練小孩</li>
+        <li><strong>想達到的效果：</strong>看完能說出「小孩不能練太長的無氧」「生長板要保護」「多元運動比單一運動好」「騎車串公園是好方法」</li>
+        <li><strong>核心訊息：</strong><span class="hl">小孩不是縮小版的大人，他們的身體是完全不同的物種</span></li>
+      </ul>
+    </div>
+
+    <!-- 市場與對象分析 -->
+    <div class="info-block">
+      <div class="info-block-title">市場與對象分析</div>
+      <ul>
+        <li><strong>受眾：</strong>25-45 歲家長</li>
+        <li><strong>觀看情境：</strong>通勤、午休、睡前（手機為主）</li>
+        <li><strong>競品：</strong>中文 YouTube 幾乎沒有用科學研究 + 真實經歷講兒童運動生理的內容</li>
+        <li><strong>差異化：</strong></li>
+      </ul>
+      <div style="padding-left: 20px; margin-top: 4px;">
+        <ul>
+          <li>教練 x 爸爸雙重身份</li>
+          <li>真實父子訓練畫面</li>
+          <li>引用國際頂尖研究</li>
+          <li>「騎車串公園」可執行系統</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- KPI -->
+    <div class="info-block">
+      <div class="info-block-title">KPI（30 天目標）</div>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">VIEWS</div><div class="kpi-val">3,000+</div></div>
+        <div class="kpi-card"><div class="kpi-label">COMPLETION</div><div class="kpi-val">&gt;40%</div></div>
+        <div class="kpi-card"><div class="kpi-label">COMMENTS</div><div class="kpi-val">30+</div></div>
+        <div class="kpi-card"><div class="kpi-label">SUBS</div><div class="kpi-val">50+</div></div>
+      </div>
+    </div>
+
+  </div>
+</details>
+
+<!-- ════════════════ TIMELINE BAR ════════════════ -->
+<div class="section-wrap">
   <div class="section-title">TIMELINE</div>
   <div class="timeline-bar">
     <div class="tl-seg seg0">Hook</div>
@@ -436,7 +654,7 @@
   </div>
 </div>
 
-<!-- ═══ SEGMENT CARDS ═══ -->
+<!-- ════════════════ SEGMENT CARDS ════════════════ -->
 <div class="segments">
 
   <!-- [0] Hook -->
@@ -472,10 +690,9 @@
         </div>
         <div class="seg-title">核融合永動機</div>
         <div class="seg-script">
-          核融合永動機 / PD 快充頭 / 台灣不缺電<br>
-          「既然電力這麼強，直接送去跑馬拉松？」<br>
-          <strong class="warn">「站在教練角度：這個想法，可能會毀掉孩子。」</strong><br>
-          預告全片三個關鍵詞：<span class="highlight">奧運選手</span> / <span class="highlight">軟糖</span> / <span class="highlight">三鐵力</span>
+          核融合永動機 / PD 快充頭 / 台灣缺電<br>
+          <strong class="warn">「這個想法，可能會毀掉孩子。」</strong><br>
+          預告三關鍵詞：<span class="highlight">奧運選手</span> / <span class="highlight">軟糖</span> / <span class="highlight">三鐵力</span>
         </div>
         <div class="seg-visuals">
           <span class="vis-tag aroll">A-Roll 為主</span>
@@ -495,15 +712,13 @@
         </div>
         <div class="seg-title">有氧怪獸：Pre-PHV 的身體秘密</div>
         <div class="seg-script">
-          <strong>定義 Pre-PHV</strong>（5-12 歲，身高成長高峰之前）<br><br>
-          <strong>研究揭密：</strong>30 秒衝刺實驗 → 小孩肌肉代謝 ≈ 奧運長跑選手<br>
+          <strong>定義 Pre-PHV</strong>（5-12 歲）<br>
+          <strong>30 秒衝刺實驗</strong>：小孩肌肉代謝 <span class="highlight">≈ 奧運長跑選手</span><br>
           <strong>比喻：</strong>大人 = 汽油跑車 / 小孩 = <span class="highlight">油電混合車</span><br>
-          「他不是過動，他是進化得比我們更好」<br><br>
-          <strong class="warn">致命弱點：無氧系統</strong><br>
-          PFK 酵素未發育 → 30-90 秒全力衝刺 = 代謝死胡同<br><br>
-          <strong class="warn">新聞引用：</strong>國小三年級女兒被逼跑 42K 全馬<br>
-          醫學警告：生長板受損、影響發育、內分泌失調<br>
-          「有氧小怪獸 ≠ 能讓他跑全馬」
+          「<strong>不是過動，是進化得比我們更好</strong>」<br><br>
+          <strong class="warn">致命弱點：</strong>PFK 酵素未發育 → 30-90 秒全力衝刺 = 代謝死胡同<br>
+          <strong class="warn">全馬新聞：</strong>國小三年級女兒 42K → 醫學警告<br>
+          「<strong>有氧小怪獸 ≠ 能讓他跑全馬</strong>」
         </div>
         <div class="seg-visuals">
           <span class="vis-tag aroll">A-Roll 口述</span>
@@ -527,13 +742,11 @@
         </div>
         <div class="seg-title">軟糖骨頭 x 大腦修剪</div>
         <div class="seg-script">
-          <strong>生長板 = 軟糖</strong>：骨頭末端的軟骨工廠，青春期前都是軟的<br>
-          最怕「長時間 x 高重複」→ 全馬 = 鐵鎚敲軟糖<br>
+          <strong>生長板 = 軟糖</strong> → 最怕<span class="warn">長時間 x 高重複</span><br>
           <span class="highlight">耐力訓練優先：游泳 + 單車</span><br><br>
-          <strong>大腦拆遷工程</strong>：5 歲神經連結巔峰 → 品管部門上線<br>
-          <span class="highlight">鋪柏油（用到的路）</span> vs <span class="warn">怪手拆遷（沒用的路）</span><br>
-          <strong>Use it or Lose it</strong> — Pre-PHV 是施工效率最高的階段<br>
-          「接下來的訓練，核心邏輯：<strong>盡可能多鋪路</strong>」
+          <strong>大腦拆遷</strong>：鋪柏油 vs 怪手拆<br>
+          <strong>Use it or Lose it</strong><br>
+          「核心邏輯：<strong>盡可能多鋪路</strong>」
         </div>
         <div class="seg-visuals">
           <span class="vis-tag aroll">A-Roll 口述</span>
@@ -544,7 +757,7 @@
     </div>
   </div>
 
-  <!-- [4] 訓練 -->
+  <!-- [4] 訓練 ⭐ -->
   <div class="seg-card" style="border-color: #af52de40;">
     <div class="seg-card-top">
       <div class="seg-color sc4"></div>
@@ -555,17 +768,14 @@
         </div>
         <div class="seg-title">從最大化神經可塑性玩出三鐵力</div>
         <div class="seg-script">
-          <strong style="color:#c084fc;">核心概念：騎車串公園</strong><br><br>
+          <strong style="color:#c084fc;">「四個字：騎車串公園」</strong><br><br>
 
-          <strong>腳踏車 = 最完美的有氧打底</strong><br>
-          對生長板壓力趨近於零 → 可拉長距離 → 小孩天生愛騎<br><br>
+          <strong>腳踏車 = 最完美有氧打底</strong>（生長板壓力趨近於零）<br><br>
 
           <strong>探索全台北市公園計畫：</strong><br>
-          1. 跟孩子一起畫騎乘地圖<br>
-          2. 騎到公園 → 下車挑戰關卡<br>
-          3. 完成 → 上車 → 騎去下一站<br><br>
+          畫地圖 → 騎到公園 → 挑戰關卡 → 下一站<br><br>
 
-          <strong>公園關卡（3-5 分鐘一組）：</strong><br>
+          <strong>公園關卡：</strong><br>
           &#x1F535; Monkey Bar → 上肢懸吊+握力<br>
           &#x1F7E2; 跳格子 → 下肢協調+節奏<br>
           &#x1F7E1; 單槓/攀爬 → 神經肌肉連結<br>
@@ -573,8 +783,8 @@
 
           「<span class="highlight">騎車是有氧，公園是肌力，串起來就是 HIFT</span>」<br><br>
 
-          <strong>+ 游泳</strong>：低衝擊專項，水感為主，一週兩次<br>
-          <strong>+ 健行</strong>：3km → 5km → 一日，最天然的 Zone 2
+          <strong>+ 游泳</strong>：低衝擊專項，水感<br>
+          <strong>+ 健行</strong>：3km → 5km → 一日，Zone 2
         </div>
         <div class="seg-visuals">
           <span class="vis-tag broll">騎車出發跟拍</span>
@@ -599,15 +809,13 @@
         </div>
         <div class="seg-title">比賽剪影 + 小小運動員心路</div>
         <div class="seg-script">
-          <strong>比賽旁白：</strong>「游泳時我站在池邊，手比他還抖」<br>
-          「騎車過彎——我承認，我比他還緊張」<br>
-          「最後的跑步，他跑得不快，但他跑完了」<br><br>
-          <strong>父子採訪（挑 2-3 題）：</strong><br>
+          「游泳時我手比他還抖」「騎車過彎我比他緊張」「他跑得不快，但跑完了」<br><br>
+          <strong>父子採訪：</strong><br>
           - 練三鐵好玩嗎？哪個最好玩？<br>
           - 比賽時在想什麼？<br>
           - 有想放棄的時候嗎？<br>
-          - 爸爸教你有很討厭的部分嗎？（笑）<br><br>
-          <em style="color:#666;">保留童言童語、笑場、停頓 — 真實感 > 流暢度</em>
+          - 爸爸教你有很討厭的部分嗎？<br><br>
+          <em style="color:#666;">保留童言童語、笑場、停頓——真實感 &gt; 流暢度</em>
         </div>
         <div class="seg-visuals">
           <span class="vis-tag archive">過往比賽素材</span>
@@ -653,8 +861,241 @@
 
 </div>
 
-<!-- ═══ SHOOT SCHEDULE ═══ -->
-<div class="shoot-section">
+<!-- ════════════════ STORYBOARD TABLE ════════════════ -->
+<details>
+  <summary>完整分鏡表（3-C）</summary>
+  <div class="details-body">
+    <div class="sb-table-wrap">
+      <table class="sb-table">
+        <thead>
+          <tr>
+            <th>時間</th>
+            <th>A/B</th>
+            <th>旁白摘要</th>
+            <th>鏡位</th>
+            <th>設備</th>
+            <th>拍攝者</th>
+            <th>素材來源</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- [0] 預告鉤子 -->
+          <tr class="sb-section"><td colspan="7">[0] 預告鉤子</td></tr>
+          <tr>
+            <td>0:00-0:10</td><td>A+B</td>
+            <td>心跳200/全馬會壞掉/重訓可以但</td>
+            <td>半身固定+快剪</td><td>手機+腳架/過往素材</td><td>自己</td><td>自拍+素材庫</td>
+          </tr>
+          <!-- [1] 開場 -->
+          <tr class="sb-section"><td colspan="7">[1] 開場：核融合永動機</td></tr>
+          <tr>
+            <td>0:10-0:30</td><td>A</td>
+            <td>核融合永動機/PD快充頭</td>
+            <td>半身固定</td><td>手機+腳架</td><td>自己</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>0:30-0:40</td><td>A</td>
+            <td>可能會毀掉孩子</td>
+            <td>半身固定(嚴肅)</td><td>手機+腳架</td><td>自己</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>0:40-0:50</td><td>A</td>
+            <td>體力如奧運選手，脆弱如軟糖</td>
+            <td>半身固定</td><td>手機+腳架</td><td>自己</td><td>自拍</td>
+          </tr>
+          <!-- [2] 有氧怪獸 -->
+          <tr class="sb-section"><td colspan="7">[2] 有氧怪獸</td></tr>
+          <tr>
+            <td>0:50-1:05</td><td>A</td>
+            <td>定義Pre-PHV</td>
+            <td>半身固定</td><td>手機+腳架</td><td>自己</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>1:05-1:20</td><td>B</td>
+            <td>30秒衝刺實驗+數據圖卡</td>
+            <td>—</td><td>—</td><td>—</td><td>動態圖卡</td>
+          </tr>
+          <tr>
+            <td>1:20-1:40</td><td>A</td>
+            <td>油電混合車比喻</td>
+            <td>半身固定</td><td>手機+腳架</td><td>自己</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>1:40-1:55</td><td>B</td>
+            <td>兒子操場跑步→喘氣</td>
+            <td>跟拍側面</td><td>Pocket</td><td>太太</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>1:55-2:05</td><td>A</td>
+            <td>不是過動，進化更好</td>
+            <td>半身固定</td><td>手機+腳架</td><td>自己</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>2:05-2:15</td><td>B</td>
+            <td>PFK酵素/代謝死胡同圖卡</td>
+            <td>—</td><td>—</td><td>—</td><td>動態圖卡</td>
+          </tr>
+          <tr>
+            <td>2:15-2:25</td><td>B</td>
+            <td>全馬新聞(靜態截圖+文字)</td>
+            <td>—</td><td>—</td><td>—</td><td>新聞截圖(版權注意)</td>
+          </tr>
+          <tr>
+            <td>2:25-2:30</td><td>A</td>
+            <td>有氧小怪獸≠跑全馬</td>
+            <td>半身固定(凝重)</td><td>手機+腳架</td><td>自己</td><td>自拍</td>
+          </tr>
+          <!-- [3] 軟糖骨頭 × 大腦修剪 -->
+          <tr class="sb-section"><td colspan="7">[3] 軟糖骨頭 x 大腦修剪</td></tr>
+          <tr>
+            <td>2:30-2:45</td><td>B</td>
+            <td>生長板X光+軟糖動畫</td>
+            <td>—</td><td>—</td><td>—</td><td>AI生成+圖卡</td>
+          </tr>
+          <tr>
+            <td>2:45-3:05</td><td>A</td>
+            <td>軟糖比喻</td>
+            <td>半身固定</td><td>手機+腳架</td><td>自己</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>3:05-3:15</td><td>A</td>
+            <td>耐力優先游泳和單車</td>
+            <td>半身固定</td><td>手機+腳架</td><td>自己</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>3:15-3:30</td><td>B</td>
+            <td>大腦神經修剪動畫</td>
+            <td>—</td><td>—</td><td>—</td><td>AI生成動畫</td>
+          </tr>
+          <tr>
+            <td>3:30-3:50</td><td>A</td>
+            <td>Use it or Lose it</td>
+            <td>半身固定</td><td>手機+腳架</td><td>自己</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>3:50-4:00</td><td>A</td>
+            <td>盡可能多鋪路</td>
+            <td>半身固定</td><td>手機+腳架</td><td>自己</td><td>自拍</td>
+          </tr>
+          <!-- [4] 玩出三鐵力 -->
+          <tr class="sb-section"><td colspan="7">[4] 從最大化神經可塑性玩出三鐵力 &#x2B50;</td></tr>
+          <tr>
+            <td>4:00-4:10</td><td>A</td>
+            <td>騎車串公園</td>
+            <td>半身固定</td><td>手機+腳架</td><td>自己</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>4:10-4:25</td><td>B</td>
+            <td>父子騎車出發</td>
+            <td>跟拍背面/空拍</td><td>Pocket/空拍機</td><td>太太</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>4:25-4:35</td><td>A</td>
+            <td>腳踏車對生長板壓力零</td>
+            <td>半身固定</td><td>手機+腳架</td><td>自己</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>4:35-4:45</td><td>B</td>
+            <td>看地圖/畫路線</td>
+            <td>特寫(手+地圖)</td><td>Pocket</td><td>太太</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>4:45-4:55</td><td>B</td>
+            <td>騎到公園→下車</td>
+            <td>跟拍側面</td><td>Pocket</td><td>太太</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>4:55-5:05</td><td>B</td>
+            <td>Monkey Bar</td>
+            <td>全身固定/特寫手</td><td>手機+Pocket</td><td>太太</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>5:05-5:10</td><td>B</td>
+            <td>跳格子</td>
+            <td>全身固定</td><td>手機+腳架</td><td>自己</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>5:10-5:15</td><td>B</td>
+            <td>單槓/攀爬</td>
+            <td>全身固定/跟拍</td><td>Pocket</td><td>太太</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>5:15-5:20</td><td>B</td>
+            <td>60m衝刺</td>
+            <td>跟拍側面/POV</td><td>Pocket/Action5</td><td>太太</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>5:20-5:30</td><td>B</td>
+            <td>休息喝水→上車</td>
+            <td>跟拍</td><td>Pocket</td><td>太太</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>5:30-5:40</td><td>A</td>
+            <td>騎車有氧+公園肌力=HIFT</td>
+            <td>半身固定</td><td>手機+腳架</td><td>自己</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>5:40-5:48</td><td>B</td>
+            <td>游泳(潛水/翻滾)</td>
+            <td>水下/池邊</td><td>Action5防水</td><td>太太</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>5:48-5:55</td><td>B</td>
+            <td>健行步道</td>
+            <td>跟拍背面/空拍</td><td>Pocket/空拍機</td><td>太太</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>5:55-6:00</td><td>A</td>
+            <td>最大化神經可塑性，玩出三鐵力</td>
+            <td>半身固定</td><td>手機+腳架</td><td>自己</td><td>自拍</td>
+          </tr>
+          <!-- [5] 比賽剪影 -->
+          <tr class="sb-section"><td colspan="7">[5] 比賽剪影 + 採訪</td></tr>
+          <tr>
+            <td>6:00-6:10</td><td>B</td>
+            <td>比賽游泳</td>
+            <td>—</td><td>—</td><td>—</td><td>過往素材</td>
+          </tr>
+          <tr>
+            <td>6:10-6:20</td><td>B</td>
+            <td>比賽單車</td>
+            <td>—</td><td>—</td><td>—</td><td>過往素材</td>
+          </tr>
+          <tr>
+            <td>6:20-6:30</td><td>B</td>
+            <td>比賽跑步+衝線</td>
+            <td>—</td><td>—</td><td>—</td><td>過往素材</td>
+          </tr>
+          <tr>
+            <td>6:30-6:50</td><td>A+B</td>
+            <td>父子採訪(2-3題)</td>
+            <td>雙人半身/草地</td><td>Pocket定焦</td><td>—</td><td>自拍</td>
+          </tr>
+          <!-- [6] 收尾 -->
+          <tr class="sb-section"><td colspan="7">[6] 收尾：親子接力賽</td></tr>
+          <tr>
+            <td>6:50-7:00</td><td>B</td>
+            <td>父子散步背影/夕陽</td>
+            <td>跟拍背面</td><td>Pocket</td><td>太太</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>7:00-7:10</td><td>B</td>
+            <td>慢動作跑步</td>
+            <td>慢動作</td><td>Pocket</td><td>太太</td><td>自拍</td>
+          </tr>
+          <tr>
+            <td>7:10-7:15</td><td>—</td>
+            <td>片尾字卡+訂閱動畫</td>
+            <td>—</td><td>—</td><td>—</td><td>後製</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</details>
+
+<!-- ════════════════ SHOOT SCHEDULE ════════════════ -->
+<div class="section-wrap">
   <div class="section-title">SHOOT SCHEDULE</div>
   <div class="shoot-grid">
 
@@ -685,11 +1126,11 @@
         <li>休息→上車→下一站</li>
       </ul>
       <div class="shoot-equip">
-        <span class="equip-tag">Pocket（太太）</span>
-        <span class="equip-tag">Action 5（POV）</span>
+        <span class="equip-tag">Pocket</span>
+        <span class="equip-tag">Action 5</span>
         <span class="equip-tag">空拍機</span>
         <span class="equip-tag">腳踏車 x2</span>
-        <span class="equip-tag">手繪地圖道具</span>
+        <span class="equip-tag">手繪地圖</span>
       </div>
     </div>
 
@@ -725,8 +1166,8 @@
   </div>
 </div>
 
-<!-- ═══ ASSET CHECKLIST ═══ -->
-<div class="asset-section">
+<!-- ════════════════ ASSET CHECKLIST ════════════════ -->
+<div class="section-wrap">
   <div class="section-title">ASSET CHECKLIST</div>
 
   <div class="asset-group-title">A-ROLL</div>
@@ -774,11 +1215,109 @@
   </div>
 </div>
 
-<!-- ═══ TITLE CANDIDATES ═══ -->
-<div class="titles-section">
+<!-- ════════════════ EDITOR HANDOFF ════════════════ -->
+<details>
+  <summary>剪輯交接單</summary>
+  <div class="details-body">
+
+    <!-- 段落交接表 -->
+    <div class="info-block">
+      <div class="info-block-title">段落交接表</div>
+      <div class="sb-table-wrap">
+        <table class="ed-table">
+          <thead>
+            <tr>
+              <th>段落</th>
+              <th>時長</th>
+              <th>畫面重點</th>
+              <th>字卡</th>
+              <th>配樂/音效</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:#aaa;">預告鉤子</strong></td>
+              <td>10s</td>
+              <td>快剪精華→A-Roll</td>
+              <td>三張快閃</td>
+              <td>衝擊音效x3</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#aaa;">開場</strong></td>
+              <td>40s</td>
+              <td>A-Roll為主</td>
+              <td>「可能會毀掉孩子」大字卡</td>
+              <td>輕快→轉嚴肅</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#aaa;">有氧怪獸</strong></td>
+              <td>100s</td>
+              <td>A-Roll+圖卡+操場+新聞</td>
+              <td>兒童≈奧運選手對比圖/油電車圖解/新聞摘要</td>
+              <td>好奇→凝重</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#aaa;">軟糖x大腦</strong></td>
+              <td>90s</td>
+              <td>A-Roll+AI動畫</td>
+              <td>長時間x高重複/Use it or Lose it</td>
+              <td>警示→好奇</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#c084fc;">玩出三鐵力</strong></td>
+              <td>120s</td>
+              <td>B-Roll為主(視覺高峰)</td>
+              <td>每個關卡小標字卡/HIFT字卡</td>
+              <td>輕快冒險(節拍明快)</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#aaa;">比賽剪影</strong></td>
+              <td>50s</td>
+              <td>過往素材+採訪</td>
+              <td>無(讓畫面說話)</td>
+              <td>鋼琴+弦樂漸入</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#aaa;">收尾</strong></td>
+              <td>25s</td>
+              <td>夕陽背影+慢動作→黑屏字卡</td>
+              <td>片尾金句+訂閱動畫</td>
+              <td>鋼琴溫暖漸弱</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 特別注意事項 -->
+    <div class="info-block">
+      <div class="info-block-title">特別注意事項</div>
+      <ul>
+        <li><strong style="color:#c084fc;">[4] 是全片視覺核心</strong>——剪出「冒險出發」節奏感</li>
+        <li><strong style="color:#ff6b6b;">全馬新聞</strong>用文字摘要卡，不直接用影片（版權）</li>
+        <li><strong style="color:#34d399;">父子採訪</strong>保留停頓、笑場。真實感 &gt; 流暢度</li>
+        <li><strong style="color:#fbbf24;">收尾詩體</strong>每句間留 1-1.5s 空白，配樂不蓋聲音</li>
+      </ul>
+    </div>
+
+    <!-- 品牌元素 -->
+    <div class="info-block">
+      <div class="info-block-title">品牌元素</div>
+      <ul>
+        <li>Logo 浮水印右下角</li>
+        <li>無片頭動畫</li>
+        <li>片尾黑底白字金句 3s 靜音 → 訂閱動畫</li>
+      </ul>
+    </div>
+
+  </div>
+</details>
+
+<!-- ════════════════ TITLE CANDIDATES ════════════════ -->
+<div class="section-wrap">
   <div class="section-title">TITLE CANDIDATES</div>
   <div class="title-card"><span class="title-rank">1</span><span class="title-text">帶兒子練三鐵才發現：小孩的身體根本是不同物種</span><span class="title-strat">認知缺口+故事</span></div>
-  <div class="title-card"><span class="title-rank">2</span><span class="title-text">體能教練爸爸的血淚教訓｜別再把小孩當縮小版大人練</span><span class="title-strat">損失框架</span></div>
+  <div class="title-card"><span class="title-rank">2</span><span class="title-text">體能教練爸爸的血淚教訓｜別再把小孩當縮小版大人練</span><span class="title-strat">自嘲+損失框架</span></div>
   <div class="title-card"><span class="title-rank">3</span><span class="title-text">7歲三鐵小選手的身體秘密｜為什麼他的訓練跟大人完全不同？</span><span class="title-strat">好奇+反常識</span></div>
   <div class="title-card"><span class="title-rank">4</span><span class="title-text">小孩心跳200是正常的！99%家長不知道的兒童運動真相</span><span class="title-strat">數字錨定</span></div>
   <div class="title-card"><span class="title-rank">5</span><span class="title-text">小孩的骨頭是軟糖做的？三鐵教練帶你看懂兒童運動生理</span><span class="title-strat">反常識+專業</span></div>
@@ -787,8 +1326,235 @@
   <div class="title-card"><span class="title-rank">8</span><span class="title-text">讓小孩跑全馬？醫生說母湯！兒童運動該這樣練才對</span><span class="title-strat">時事+損失框架</span></div>
 </div>
 
-<!-- ═══ PUBLISH TIMELINE ═══ -->
-<div class="publish-section">
+<!-- ════════════════ YOUTUBE 上架素材 ════════════════ -->
+<details>
+  <summary>YouTube 上架素材</summary>
+  <div class="details-body">
+
+    <!-- 影片簡介 -->
+    <div class="info-block">
+      <div class="info-block-title">影片簡介</div>
+      <div class="copy-wrap">
+        <button class="copy-btn" onclick="copyBlock(this)">複製</button>
+        <pre id="yt-desc">你家小孩是不是也是那種「電力永遠 100%」的核融合永動機？
+
+身為體能教練，我帶 7 歲兒子練三鐵的過程中，
+才真正搞懂一件事：小孩不是縮小版的大人。
+
+這支影片用國際頂尖的兒童生理學研究，帶你理解：
+✅ 為什麼小孩的肌肉特性跟奧運長跑選手一樣
+✅ 為什麼「30-90秒全力衝刺」是小孩的代謝死胡同
+✅ 為什麼生長板怕的是「長時間重複」不是「偶爾跳高」
+✅ 為什麼「騎車串公園」是最適合兒童的訓練系統
+✅ 大腦的「Use it or Lose it」修剪機制如何影響運動發展
+
+📌 時間戳
+0:00 預告
+0:10 核融合永動機
+0:50 有氧怪獸：Pre-PHV 的身體秘密
+2:30 軟糖骨頭 × 大腦修剪
+4:00 從最大化神經可塑性玩出三鐵力
+6:00 比賽剪影 + 小小運動員心聲
+6:50 給所有運動爸媽的話
+
+📌 參考文獻
+• Ratel, S. et al. - Are Prepubertal Children Metabolically Comparable to Well-Trained Adult Endurance Athletes?
+• Lloyd &amp; Oliver - Youth Physical Development (YPD) Model
+• NSCA Position Statement on Youth Resistance Training
+• 相關新聞：替小三女兒報全馬惹議（聯合報 2026）
+
+🔗 更多兒童運動內容
+📺 頻道：www.youtube.com/@NewbieNoobie1
+📝 網誌：newbie-and-noobie.super.site
+
+#兒童體適能 #小孩運動 #兒童三鐵 #兒童體能訓練 #小鐵人 #兒童運動訓練 #菜逼爸教練</pre>
+      </div>
+    </div>
+
+    <!-- YouTube 標籤 -->
+    <div class="info-block">
+      <div class="info-block-title">YouTube 標籤</div>
+      <div class="copy-wrap">
+        <button class="copy-btn" onclick="copyBlock(this)">複製</button>
+        <pre>兒童體適能, 小孩運動, 兒童三鐵, 兒童體能訓練, 小鐵人, 兒童運動訓練, 小孩跑步, 兒童肌力訓練, 小朋友體能, 兒童運動生理, 小孩幾歲開始運動, 小孩長高運動, 兒童體適能訓練, YPD模型, 青少年體能發展, 體能教練, 小孩訓練, 兒童生長板, 三鐵訓練, 兒童有氧, 騎車串公園, 公園訓練, HIFT兒童, 小孩騎車, Pre-PHV</pre>
+      </div>
+    </div>
+
+    <!-- 釘選留言 -->
+    <div class="info-block">
+      <div class="info-block-title">釘選留言</div>
+      <div class="copy-wrap">
+        <button class="copy-btn" onclick="copyBlock(this)">複製</button>
+        <pre>我跟兒子的「探索全台北公園」計畫還在進行中 🗺️
+每到一個新公園就挑戰一組關卡——Monkey Bar、跳格子、衝刺。
+
+你家附近有什麼好玩的公園嗎？推薦給我們！
+也歡迎分享你家小孩在練什麼運動、遇到什麼問題，我們場邊聊 💬</pre>
+      </div>
+    </div>
+
+  </div>
+</details>
+
+<!-- ════════════════ 社群文案 ════════════════ -->
+<details>
+  <summary>社群文案</summary>
+  <div class="details-body">
+
+    <!-- IG Reels -->
+    <div class="social-card">
+      <div class="social-card-title">&#x1F3AC; IG Reels 60s 精華版</div>
+      <div class="social-card-body">
+        <p style="margin-bottom:8px;"><strong style="color:#ccc;">剪輯建議：</strong></p>
+        <ul>
+          <li>0-5s 心跳200字卡</li>
+          <li>5-15s 油電車比喻</li>
+          <li>15-25s 軟糖+新聞</li>
+          <li>25-40s 騎車串公園快剪</li>
+          <li>40-55s 比賽+採訪精華</li>
+          <li>55-60s 金句結尾</li>
+        </ul>
+        <p style="margin-top:10px;"><strong style="color:#ccc;">封面文字：</strong>「小孩的身體不是你想的那樣」</p>
+      </div>
+      <div class="copy-wrap" style="margin-top:12px;">
+        <button class="copy-btn" onclick="copyBlock(this)">複製</button>
+        <pre>帶兒子練三鐵才搞懂的事：
+
+他的體力 ≈ 奧運選手
+他的骨頭 ≈ 軟糖
+他的大腦正在「用不到就拆掉」
+
+所以我們不跑馬拉松。
+我們騎車串公園 🚲🏞️
+
+每個公園是一個關卡。
+每段騎乘是有氧打底。
+他覺得在冒險，其實在訓練。
+
+完整解析 ➡️ YouTube 連結在自介
+
+#兒童體適能 #小孩運動 #兒童三鐵 #體能教練 #小鐵人 #菜逼爸教練 #兒童運動 #運動爸媽 #騎車串公園 #公園訓練</pre>
+      </div>
+    </div>
+
+    <!-- IG Story 預熱 -->
+    <div class="social-card">
+      <div class="social-card-title">&#x1F4F1; IG Story 預熱 x3</div>
+      <div class="social-card-body">
+        <p style="margin-bottom:6px;"><strong style="color:#e040fb;">Story 1（投票）</strong></p>
+        <p>「你覺得 7 歲小孩運動時心跳飆到 200......」</p>
+        <p>🔴 太危險了吧！ / 🟢 其實很正常</p>
+        <br>
+        <p style="margin-bottom:6px;"><strong style="color:#e040fb;">Story 2（問答框）</strong></p>
+        <p>「你家小孩最愛去哪個公園玩？」</p>
+        <br>
+        <p style="margin-bottom:6px;"><strong style="color:#e040fb;">Story 3（倒數）</strong></p>
+        <p>「小孩的身體，跟大人完全不同。週六揭曉 👀」+ 倒數貼紙</p>
+      </div>
+    </div>
+
+    <!-- IG Carousel -->
+    <div class="social-card">
+      <div class="social-card-title">&#x1F5BC; IG Carousel（5 張）</div>
+      <div class="carousel-grid">
+        <div class="carousel-item"><div class="carousel-num">1</div><div class="carousel-desc">封面<br>「你家小孩不是縮小版的大人」</div></div>
+        <div class="carousel-item"><div class="carousel-num">2</div><div class="carousel-desc">真相1<br>油電車 vs 汽油車</div></div>
+        <div class="carousel-item"><div class="carousel-num">3</div><div class="carousel-desc">真相2<br>軟糖生長板</div></div>
+        <div class="carousel-item"><div class="carousel-num">4</div><div class="carousel-desc">真相3<br>神經修剪</div></div>
+        <div class="carousel-item"><div class="carousel-num">5</div><div class="carousel-desc">CTA<br>騎車串公園+YouTube</div></div>
+      </div>
+    </div>
+
+    <!-- FB 斷行詩體 -->
+    <div class="social-card">
+      <div class="social-card-title">&#x1F4DD; FB 斷行詩體</div>
+      <div class="copy-wrap">
+        <button class="copy-btn" onclick="copyBlock(this)">複製</button>
+        <pre>帶兒子練三鐵這一路，
+我學到最震撼的一課——
+
+他不是縮小版的我。
+
+他的肌肉，
+跟奧運選手一樣耐操。
+
+他的骨頭末端，
+卻像軟糖一樣脆弱。
+
+他的大腦，
+正在進行大規模拆遷，
+用不到的路線，直接拆掉清空。
+
+所以我不讓他跑馬拉松。
+我帶他騎車串公園。
+
+每個公園是一個關卡，
+每段騎乘是有氧打底。
+他覺得在探險，
+其實在訓練。
+
+陪著孩子在三鐵中磨練，
+其實是一場親子關係的接力賽。
+
+我們留下的每一滴汗水，
+都是在為他的生命紮根。
+
+因為這份愛，
+終將化作他羽翼下的風，
+讓他強壯地、自信地，
+漸漸走出我們的視野。
+
+——
+
+完整影片 ➡️ 連結在留言</pre>
+      </div>
+    </div>
+
+  </div>
+</details>
+
+<!-- ════════════════ AI PROMPTS ════════════════ -->
+<details>
+  <summary>AI 生成素材 Prompt</summary>
+  <div class="details-body">
+
+    <div class="info-block">
+      <div class="info-block-title">生長板軟糖概念圖（Midjourney）</div>
+      <div class="copy-wrap">
+        <button class="copy-btn" onclick="copyBlock(this)">複製</button>
+        <pre>Medical illustration style, cross-section of a child's knee bone showing the growth plate area highlighted in translucent gummy candy texture, soft and vulnerable-looking, surrounded by harder bone tissue, clean educational style, warm lighting, anatomically accurate but simplified, no text, no title, no letters --ar 16:9 --v 6 --style raw</pre>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <div class="info-block-title">大腦神經修剪動畫（Runway / Kling）</div>
+      <div class="copy-wrap">
+        <button class="copy-btn" onclick="copyBlock(this)">複製</button>
+        <pre>A cinematic 6-second video showing a child's brain cross-section with glowing neural pathways. Some pathways light up brightly and transform into paved highways, while unused pathways fade, crack, and get demolished by tiny construction vehicles. Warm golden lighting, scientific yet accessible style, no text, no title, no letters --ar 16:9</pre>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <div class="info-block-title">油電車 vs 汽油車比喻圖（Midjourney）</div>
+      <div class="copy-wrap">
+        <button class="copy-btn" onclick="copyBlock(this)">複製</button>
+        <pre>Split comparison illustration: left side shows a sleek hybrid electric car glowing with clean blue energy (child metabolism), right side shows a gasoline muscle car with red exhaust fumes and overheating engine (adult metabolism), clean infographic style, bright cheerful colors, educational feel, no text, no title, no letters --ar 16:9 --v 6 --style raw</pre>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <div class="info-block-title">騎車串公園路線地圖（Midjourney）</div>
+      <div class="copy-wrap">
+        <button class="copy-btn" onclick="copyBlock(this)">複製</button>
+        <pre>Hand-drawn adventure map style illustration showing a cycling route connecting multiple parks in a city, dotted trail lines between colorful park icons, a small boy on a bicycle, treasure-map aesthetic with warm earthy colors, playful and inviting, no text, no title, no letters --ar 16:9 --v 6 --style raw</pre>
+      </div>
+    </div>
+
+  </div>
+</details>
+
+<!-- ════════════════ PUBLISH TIMELINE ════════════════ -->
+<div class="section-wrap">
   <div class="section-title">PUBLISH SCHEDULE</div>
   <div class="pub-timeline">
 
@@ -849,44 +1615,27 @@
   </div>
 </div>
 
-<!-- ═══ EDITOR NOTES ═══ -->
-<div class="shoot-section">
-  <div class="section-title">EDITOR NOTES</div>
-  <div class="shoot-grid" style="grid-template-columns: 1fr 1fr;">
-
-    <div class="shoot-card sh1">
-      <div class="shoot-title" style="font-size:14px;">配樂情緒對照</div>
-      <ul class="shoot-items">
-        <li><strong style="color:#aaa;">預告鉤子</strong> — 衝擊音效 x3</li>
-        <li><strong style="color:#aaa;">開場</strong> — 輕快 → 轉嚴肅</li>
-        <li><strong style="color:#aaa;">有氧怪獸</strong> — 好奇感 → 凝重</li>
-        <li><strong style="color:#aaa;">軟糖 x 大腦</strong> — 警示 → 好奇</li>
-        <li><strong style="color:#aaa;">玩出三鐵力</strong> — 輕快冒險（節拍明快）</li>
-        <li><strong style="color:#aaa;">比賽剪影</strong> — 鋼琴+弦樂漸入</li>
-        <li><strong style="color:#aaa;">收尾</strong> — 鋼琴溫暖漸弱</li>
-      </ul>
-    </div>
-
-    <div class="shoot-card sh2">
-      <div class="shoot-title" style="font-size:14px;">特別注意</div>
-      <ul class="shoot-items">
-        <li><strong style="color:#c084fc;">[4] 是全片視覺核心</strong>——剪出「冒險出發」的節奏感</li>
-        <li><strong style="color:#ff6b6b;">全馬新聞</strong>——用文字摘要卡，不直接用新聞影片（版權）</li>
-        <li><strong style="color:#34d399;">父子採訪</strong>——保留停頓、笑場。真實感 > 流暢度</li>
-        <li><strong style="color:#fbbf24;">收尾詩體</strong>——每句之間留 1-1.5s 空白，配樂不蓋聲音</li>
-        <li>轉場以 cut 為主，段落間可用 0.3s 短黑屏</li>
-        <li>每 45-60 秒至少一次節奏切換（B-Roll/圖卡/場景）</li>
-      </ul>
-    </div>
-
-  </div>
-</div>
-
-<!-- ═══ FOOTER ═══ -->
+<!-- ════════════════ FOOTER ════════════════ -->
 <div class="footer">
   菜逼爸教練 &copy; 2026 &middot; 企劃看板由 Claude 生成 &middot;
   <a href="https://www.youtube.com/@NewbieNoobie1" target="_blank">youtube.com/@NewbieNoobie1</a>
 </div>
+
+<!-- ════════════════ JAVASCRIPT ════════════════ -->
+<script>
+function copyBlock(btn) {
+  var pre = btn.parentElement.querySelector('pre');
+  var text = pre.textContent || pre.innerText;
+  navigator.clipboard.writeText(text).then(function() {
+    btn.textContent = '已複製';
+    btn.classList.add('copied');
+    setTimeout(function() {
+      btn.textContent = '複製';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
 
 </body>
 </html>
